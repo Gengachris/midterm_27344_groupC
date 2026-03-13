@@ -22,4 +22,18 @@ public interface AddressRepository extends JpaRepository<Address, Long> {
     List<Address> findByLocation(Location location);
 
     List<Address> findByDistrict(String district);
+
+    List<Address> findByDistrictContainingIgnoreCase(String district);
+
+    List<Address> findBySector(String sector);
+
+    List<Address> findBySectorContainingIgnoreCase(String sector);
+
+    List<Address> findByCell(String cell);
+
+    List<Address> findByCellContainingIgnoreCase(String cell);
+
+    List<Address> findByVillage(String village);
+
+    List<Address> findByVillageContainingIgnoreCase(String village);
 }

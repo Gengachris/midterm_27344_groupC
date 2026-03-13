@@ -17,8 +17,9 @@ public class Location {
     @Column(name = "location_code")
     private String code;
 
+    @Convert(converter = LocationTypeConverter.class)
     @Column(name = "location_type")
-    private String type;
+    private LocationType type;
 
     @ManyToOne
     @JoinColumn(name = "parent_location_id")
@@ -48,11 +49,11 @@ public class Location {
         this.code = code;
     }
 
-    public String getType() {
+    public LocationType getType() {
         return this.type;
     }
 
-    public void setType(String type) {
+    public void setType(LocationType type) {
         this.type = type;
     }
 

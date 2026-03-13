@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.ngtrustLtd.ngtrustBackend.dto.AddressByVillageDTO;
 import com.ngtrustLtd.ngtrustBackend.model.Address;
 import com.ngtrustLtd.ngtrustBackend.service.AddressService;
 
@@ -26,6 +27,17 @@ public class AddressController {
     @PostMapping(value = "/save", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<?> saveAddress(@RequestBody Address address) {
         String result = addressService.saveAddress(address);
+
+        if (result.equals("Address saved successfully")) {
+            return new ResponseEntity<String>(result, HttpStatus.CREATED);
+        } else {
+            return new ResponseEntity<String>(result, HttpStatus.CONFLICT);
+        }
+    }
+
+    @PostMapping(value = "/save-by-village", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> saveAddressByVillage(@RequestBody AddressByVillageDTO request) {
+        String result = addressService.saveAddressByVillage(request);
 
         if (result.equals("Address saved successfully")) {
             return new ResponseEntity<String>(result, HttpStatus.CREATED);

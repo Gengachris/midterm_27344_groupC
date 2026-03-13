@@ -26,6 +26,12 @@ public class Address {
     @Column(name = "sector")
     private String sector;
 
+    @Column(name = "cell")
+    private String cell;
+
+    @Column(name = "village")
+    private String village;
+
     @ManyToOne
     @JoinColumn(name = "location_id")
     private Location location;
@@ -80,6 +86,22 @@ public class Address {
 
     public void setSector(String sector) {
         this.sector = sector;
+    }
+
+    public String getCell() {
+        return this.cell;
+    }
+
+    public void setCell(String cell) {
+        this.cell = cell;
+    }
+
+    public String getVillage() {
+        return this.village;
+    }
+
+    public void setVillage(String village) {
+        this.village = village;
     }
 
     public Location getLocation() {
